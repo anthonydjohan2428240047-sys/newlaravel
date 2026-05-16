@@ -29,6 +29,15 @@ class FakultasController extends Controller
      */
     public function store(Request $request)
     {
+        $validated=$request->validate([
+            'nama_fakultas'=>['required',"max:5"],
+            'nama_dekan'=>['required',"max:5"]
+        ],[
+            'nama_fakultas.required'=>'Nama Fakultas Wajib diisi bos jangan ga diisi bos kuuu',
+            'nama_dekan.required'=>'Nama dekan Wajib diisi bos jangan ga diisi bos kuuu',
+            'nama_fakultas.max'=>'nama fakultas maksimal 5 boskuuu jangan lebih',
+            'nama_dekan.max'=>'nama dekan maksimal 5 boskuuu jangan lebih'
+        ]);
         Fakultas::create([
             'nama_fakultas' => $request->nama_fakultas,
             'nama_dekan' => $request->nama_dekan
@@ -59,6 +68,13 @@ class FakultasController extends Controller
      */
     public function update(Request $request, Fakultas $fakulta)
     {
+         $validated=$request->validate([
+            'nama_fakultas'=>['required',"max:5"],
+            'nama_dekan'=>['required',"max:5"]
+        ],[
+            'nama_fakultas.required'=>'Nama Fakultas gaboleh uba jadi kosong boss',
+            'nama_dekan.required'=>'Nama dekan s gaboleh uba jadi kosong boss'
+            ]);
         $fakulta->update([
             'nama_fakultas'=>$request->nama_fakultas,
             'nama_dekan'=>$request->nama_dekan
